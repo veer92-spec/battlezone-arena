@@ -427,16 +427,6 @@ function loadAdminRegistrations() {
 }
 
 /* SAVE TOURNAMENT SCHEDULE */
- <label for="tournamentDetails">Tournament Details & Rules</label>
-
-<textarea
-  id="tournamentDetails"
-  placeholder="Yahan apne tournament ke rules aur details likhein..."
-  rows="6"
-  style="width:100%;padding:12px;margin:10px 0;
-  border-radius:8px;background:#171717;color:white;
-  border:1px solid #ff7a00;box-sizing:border-box;">
-</textarea>
 $("scheduleForm").addEventListener("submit", async e => {
  e.preventDefault();
  $("scheduleMessage").textContent = "Saving...";
