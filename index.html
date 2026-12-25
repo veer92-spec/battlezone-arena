@@ -5,33 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BATTLEZONE ARENA | BGMI Esports</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#090909;color:white}
-header{background:#151515;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:900;color:#ff7900}
-nav{display:flex;gap:17px;flex-wrap:wrap}
+header{background:#151515;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:900;color:#ff7900}
+nav{display:flex;gap:15px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-weight:bold}
 nav a:hover{color:#ff7900}
-.hero{text-align:center;padding:90px 15px;background:radial-gradient(circle,#482000,#100b07 65%,#090909)}
-.hero h1{font-size:42px;color:#ff7900;margin-bottom:15px}
+.hero{text-align:center;padding:75px 15px;background:radial-gradient(circle,#482000,#100b07 65%,#090909)}
+.hero h1{font-size:40px;color:#ff7900;margin-bottom:15px}
 .hero p{color:#ddd;margin:12px}
-.btn{display:inline-block;background:#ff7900;color:white;padding:14px 24px;border:0;border-radius:7px;text-decoration:none;font-weight:bold;cursor:pointer;margin-top:15px}
-section{padding:55px 6%}
-.heading{text-align:center;color:#ff7900;font-size:30px;margin-bottom:30px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#191919;padding:25px;border:1px solid #393939;border-radius:13px}
-.card h3{color:#ff7900;margin-bottom:15px}
-.card p{color:#ccc;margin:10px 0;line-height:1.5}
-form{max-width:550px;margin:auto;background:#191919;padding:25px;border-radius:12px;border:1px solid #444}
-input,select{width:100%;padding:14px;margin:10px 0;background:#090909;color:white;border:1px solid #555;border-radius:6px}
+section{padding:45px 6%}
+.heading{text-align:center;color:#ff7900;font-size:28px;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#191919;padding:22px;border:1px solid #393939;border-radius:12px}
+.card h3{color:#ff7900;margin-bottom:12px}
+.card p{color:#ddd;margin:9px 0;line-height:1.5;overflow-wrap:anywhere}
+.btn{display:inline-block;background:#ff7900;color:white;padding:12px 19px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;margin:8px 5px 0 0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.danger{background:#b3261e}
+input,select{width:100%;padding:13px;margin:9px 0;background:#090909;color:white;border:1px solid #555;border-radius:6px}
 label{display:block;margin-top:12px;color:#ddd}
-button{font-size:15px}
-.note{color:#aaa;text-align:center;font-size:13px;margin-top:15px}
+form{max-width:560px;margin:auto;background:#191919;padding:22px;border:1px solid #444;border-radius:12px}
+.note{color:#aaa;text-align:center;font-size:13px;margin-top:12px}
+.status{text-align:center;margin:12px 0;overflow-wrap:anywhere}
+.entry{padding:14px;margin:10px 0;background:#101010;border:1px solid #444;border-radius:8px}
 #adminPanel{display:none}
-#adminStatus,#message{margin-top:15px;text-align:center;overflow-wrap:anywhere}
-.entry{padding:12px;border-bottom:1px solid #444;color:#ddd}
+.stat{font-size:30px;color:#ff7900;font-weight:bold}
 footer{text-align:center;padding:30px;background:#151515;color:#aaa}
-@media(max-width:500px){.hero h1{font-size:32px}nav{gap:12px}section{padding:40px 5%}}
+@media(max-width:500px){.hero h1{font-size:31px}section{padding:35px 5%}nav{gap:10px}}
 </style>
 </head>
 <body>
@@ -42,7 +44,7 @@ footer{text-align:center;padding:30px;background:#151515;color:#aaa}
 <a href="#home">Home</a>
 <a href="#events">Events</a>
 <a href="#register">Register</a>
-<a href="#ranking">Ranking</a>
+<a href="#ranking">Leaderboard</a>
 <a href="#admin">Admin</a>
 </nav>
 </header>
@@ -55,11 +57,11 @@ footer{text-align:center;padding:30px;background:#151515;color:#aaa}
 </div>
 
 <section id="events">
-<h2 class="heading">🏆 UPCOMING TOURNAMENTS</h2>
-<div class="cards">
-<div class="card"><h3>BGMI SOLO</h3><p>Mode: Solo</p><p>Entry: FREE</p><p>Type: Online</p><p>Status: Registration Open</p><a class="btn" href="#register">Register</a></div>
-<div class="card"><h3>BGMI DUO</h3><p>Mode: Duo</p><p>Entry: FREE</p><p>Type: Online</p><p>Status: Registration Open</p><a class="btn" href="#register">Register</a></div>
-<div class="card"><h3>BGMI SQUAD</h3><p>Mode: Squad</p><p>Entry: FREE</p><p>Type: Online</p><p>Status: Registration Open</p><a class="btn" href="#register">Register</a></div>
+<h2 class="heading">🏆 TOURNAMENT SCHEDULE</h2>
+<div class="cards" id="publicSchedules">
+<div class="card"><h3>BGMI SOLO</h3><p>Loading schedule...</p></div>
+<div class="card"><h3>BGMI DUO</h3><p>Loading schedule...</p></div>
+<div class="card"><h3>BGMI SQUAD</h3><p>Loading schedule...</p></div>
 </div>
 </section>
 
@@ -67,13 +69,13 @@ footer{text-align:center;padding:30px;background:#151515;color:#aaa}
 <h2 class="heading">🎮 PLAYER REGISTRATION</h2>
 <form id="registrationForm">
 <label>Player Name</label>
-<input id="player" type="text" placeholder="Enter player name" required maxlength="30">
+<input id="player" type="text" maxlength="30" placeholder="Enter player name" required>
 
 <label>BGMI Character ID</label>
-<input id="bgmi" type="text" placeholder="Enter BGMI ID" required maxlength="30">
+<input id="bgmi" type="text" maxlength="30" placeholder="Enter BGMI ID" required>
 
 <label>Team Name</label>
-<input id="team" type="text" placeholder="Enter team name" required maxlength="30">
+<input id="team" type="text" maxlength="30" placeholder="Enter team name" required>
 
 <label>Tournament Mode</label>
 <select id="mode" required>
@@ -87,22 +89,15 @@ footer{text-align:center;padding:30px;background:#151515;color:#aaa}
 I agree to the free tournament rules.</label>
 
 <button class="btn" type="submit" id="registerButton">SUBMIT REGISTRATION</button>
-<p class="note">Free tournament registration. Your details will be stored online.</p>
-<p id="message"></p>
+<p class="note">Free-entry tournament. Details are stored online.</p>
+<p class="status" id="message"></p>
 </form>
 </section>
 
 <section id="ranking">
-<h2 class="heading">🥇 LEADERBOARD</h2>
-<div style="overflow-x:auto">
-<table style="width:100%;border-collapse:collapse;background:#191919">
-<thead><tr><th style="padding:14px;color:#ff7900">Rank</th><th style="padding:14px;color:#ff7900">Player</th><th style="padding:14px;color:#ff7900">Points</th></tr></thead>
-<tbody>
-<tr><td style="padding:14px">1</td><td style="padding:14px">Coming Soon</td><td style="padding:14px">-</td></tr>
-<tr><td style="padding:14px">2</td><td style="padding:14px">Coming Soon</td><td style="padding:14px">-</td></tr>
-<tr><td style="padding:14px">3</td><td style="padding:14px">Coming Soon</td><td style="padding:14px">-</td></tr>
-</tbody>
-</table>
+<h2 class="heading">🥇 WINNERS & LEADERBOARD</h2>
+<div class="cards" id="publicLeaderboard">
+<div class="card"><p>Loading leaderboard...</p></div>
 </div>
 </section>
 
@@ -122,17 +117,77 @@ I agree to the free tournament rules.</label>
 <h2 class="heading">🔐 ADMIN LOGIN</h2>
 <form id="loginForm">
 <label>Admin Email</label>
-<input id="adminEmail" type="email" placeholder="Enter admin email" required>
+<input id="adminEmail" type="email" placeholder="Admin email" required>
 <label>Admin Password</label>
-<input id="adminPassword" type="password" placeholder="Enter admin password" required>
+<input id="adminPassword" type="password" placeholder="Admin password" required>
 <button class="btn" type="submit" id="loginButton">ADMIN LOGIN</button>
-<p id="adminStatus"></p>
+<p class="status" id="adminStatus"></p>
 </form>
 
-<div id="adminPanel" class="card" style="max-width:800px;margin:25px auto">
-<h3>Online Player Registrations</h3>
-<div id="entries">Loading...</div>
-<button class="btn" id="logoutButton" type="button">LOGOUT</button>
+<div id="adminPanel">
+<h2 class="heading">⚙ ADMIN DASHBOARD</h2>
+
+<div class="cards">
+<div class="card">
+<h3>Total Registrations</h3>
+<div class="stat" id="totalPlayers">0</div>
+</div>
+<div class="card">
+<h3>Admin Status</h3>
+<p id="adminWelcome">Logged in</p>
+</div>
+</div>
+
+<section>
+<h2 class="heading">📅 MANAGE TOURNAMENT SCHEDULE</h2>
+<form id="scheduleForm">
+<label>Tournament Mode</label>
+<select id="scheduleMode" required>
+<option value="Solo">BGMI Solo</option>
+<option value="Duo">BGMI Duo</option>
+<option value="Squad">BGMI Squad</option>
+</select>
+<label>Tournament Date</label>
+<input id="scheduleDate" type="date" required>
+<label>Tournament Time</label>
+<input id="scheduleTime" type="time" required>
+<label>Status</label>
+<select id="scheduleStatus">
+<option value="Registration Open">Registration Open</option>
+<option value="Coming Soon">Coming Soon</option>
+<option value="Completed">Completed</option>
+</select>
+<button class="btn" type="submit">SAVE SCHEDULE</button>
+<p class="status" id="scheduleMessage"></p>
+</form>
+</section>
+
+<section>
+<h2 class="heading">👥 PLAYER REGISTRATIONS</h2>
+<div id="adminEntries" class="card">Loading registrations...</div>
+</section>
+
+<section>
+<h2 class="heading">🏆 ADD WINNER / UPDATE POINTS</h2>
+<form id="winnerForm">
+<label>Winner Player Name</label>
+<input id="winnerName" type="text" maxlength="30" required placeholder="Player name">
+<label>Tournament Mode</label>
+<select id="winnerMode" required>
+<option value="Solo">Solo</option>
+<option value="Duo">Duo</option>
+<option value="Squad">Squad</option>
+</select>
+<label>Points</label>
+<input id="winnerPoints" type="number" min="0" max="10000" required placeholder="Enter points">
+<button class="btn" type="submit">SAVE WINNER</button>
+<p class="status" id="winnerMessage"></p>
+</form>
+</section>
+
+<div style="text-align:center;padding:20px">
+<button class="btn danger" id="logoutButton" type="button">ADMIN LOGOUT</button>
+</div>
 </div>
 </section>
 
@@ -145,15 +200,15 @@ I agree to the free tournament rules.</label>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
-  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
-  getDatabase, ref, push, set, onValue
+ getDatabase, ref, push, set, onValue, remove
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 
-/* STEP 1: Apna Firebase Config yahan bharo */
+/* APNA PURANA FIREBASE CONFIG YAHAN BHARO */
 const firebaseConfig = {
-  apiKey: "AIzaSyB41TldJBUMo1NxAHQ7uA3FA87tffO1bjQ",
+ apiKey: "AIzaSyB41TldJBUMo1NxAHQ7uA3FA87tffO1bjQ",
   authDomain: "battlezone-arena-75960.firebaseapp.com",
   databaseURL: "https://battlezone-arena-75960-default-rtdb.firebaseio.com",
   projectId: "battlezone-arena-75960",
@@ -162,119 +217,270 @@ const firebaseConfig = {
   appId: "1:747736898516:web:05f326e133a9b174f81441"
 };
 
-/* STEP 2: Rules mein jo Admin UID dala tha, wahi yahan bharo */
+/* APNA PURANA ADMIN UID YAHAN BHARO */
 const ADMIN_UID = "QfuRacJ7V2a9GLg2ewLI86qOaA83";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-const form = document.getElementById("registrationForm");
-const message = document.getElementById("message");
-const loginForm = document.getElementById("loginForm");
-const adminStatus = document.getElementById("adminStatus");
-const adminPanel = document.getElementById("adminPanel");
-const entries = document.getElementById("entries");
+const $ = id => document.getElementById(id);
+let registrationListener = null;
+let scheduleListener = null;
+let leaderboardListener = null;
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+function showError(element, error) {
+ element.textContent = error.message || String(error);
+ element.style.color = "#ff6666";
+}
 
-  const button = document.getElementById("registerButton");
-  button.disabled = true;
-  message.textContent = "Submitting registration...";
+function formatDate(date) {
+ if (!date) return "Not announced";
+ const parts = date.split("-");
+ return parts.length === 3 ? parts[2]+"/"+parts[1]+"/"+parts[0] : date;
+}
 
-  const data = {
-    player: document.getElementById("player").value.trim(),
-    bgmi: document.getElementById("bgmi").value.trim(),
-    team: document.getElementById("team").value.trim(),
-    mode: document.getElementById("mode").value
-  };
+/* PLAYER REGISTRATION */
+$("registrationForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ const button = $("registerButton");
+ button.disabled = true;
+ $("message").textContent = "Submitting...";
 
-  try {
-    if (!data.player || !data.bgmi || !data.team ||
-        !["Solo","Duo","Squad"].includes(data.mode)) {
-      throw new Error("Please fill all fields correctly.");
+ const data = {
+  player: $("player").value.trim(),
+  bgmi: $("bgmi").value.trim(),
+  team: $("team").value.trim(),
+  mode: $("mode").value
+ };
+
+ try {
+  if (!data.player || !data.bgmi || !data.team ||
+      !["Solo","Duo","Squad"].includes(data.mode) || !$("rules").checked) {
+   throw new Error("Please complete all fields and accept the rules.");
+  }
+  const newRef = push(ref(db, "registrations"));
+  await set(newRef, data);
+  $("message").textContent = "Registration successful!";
+  $("message").style.color = "#ff7900";
+  e.target.reset();
+ } catch (error) {
+  showError($("message"), error);
+ } finally {
+  button.disabled = false;
+ }
+});
+
+/* PUBLIC SCHEDULE */
+scheduleListener = onValue(ref(db, "tournaments"), snapshot => {
+ const box = $("publicSchedules");
+ box.replaceChildren();
+
+ ["Solo","Duo","Squad"].forEach(mode => {
+  const data = snapshot.child(mode).val();
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const heading = document.createElement("h3");
+  heading.textContent = "BGMI " + mode.toUpperCase();
+  card.appendChild(heading);
+
+  const date = document.createElement("p");
+  date.textContent = "Date: " + (data ? formatDate(data.date) : "Not announced");
+  card.appendChild(date);
+
+  const time = document.createElement("p");
+  time.textContent = "Time: " + (data?.time || "Not announced");
+  card.appendChild(time);
+
+  const status = document.createElement("p");
+  status.textContent = "Status: " + (data?.status || "Coming Soon");
+  card.appendChild(status);
+
+  const link = document.createElement("a");
+  link.className = "btn";
+  link.href = "#register";
+  link.textContent = "Register";
+  card.appendChild(link);
+
+  box.appendChild(card);
+ });
+}, error => {
+ $("publicSchedules").textContent = "Schedule unavailable: " + error.message;
+});
+
+/* PUBLIC LEADERBOARD */
+leaderboardListener = onValue(ref(db, "leaderboard"), snapshot => {
+ const box = $("publicLeaderboard");
+ box.replaceChildren();
+
+ if (!snapshot.exists()) {
+  box.textContent = "Winners will be announced soon.";
+  return;
+ }
+
+ const winners = [];
+ snapshot.forEach(child => winners.push(child.val()));
+ winners.sort((a,b) => Number(b.points)-Number(a.points));
+
+ winners.forEach((winner,index) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  const h = document.createElement("h3");
+  h.textContent = "#" + (index+1) + " " + winner.player;
+  const mode = document.createElement("p");
+  mode.textContent = "Mode: " + winner.mode;
+  const points = document.createElement("p");
+  points.textContent = "Points: " + winner.points;
+  card.append(h,mode,points);
+  box.appendChild(card);
+ });
+}, error => {
+ $("publicLeaderboard").textContent = "Leaderboard unavailable: " + error.message;
+});
+
+/* ADMIN LOGIN */
+$("loginForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ $("loginButton").disabled = true;
+ $("adminStatus").textContent = "Checking login...";
+
+ try {
+  const result = await signInWithEmailAndPassword(
+   auth,
+   $("adminEmail").value.trim(),
+   $("adminPassword").value
+  );
+
+  if (result.user.uid !== ADMIN_UID) {
+   await signOut(auth);
+   throw new Error("This account is not the authorized Admin.");
+  }
+  $("adminStatus").textContent = "Login successful!";
+ } catch (error) {
+  showError($("adminStatus"), error);
+ } finally {
+  $("loginButton").disabled = false;
+  $("adminPassword").value = "";
+ }
+});
+
+/* AUTH STATE */
+onAuthStateChanged(auth, user => {
+ const isAdmin = !!user && user.uid === ADMIN_UID;
+ $("adminPanel").style.display = isAdmin ? "block" : "none";
+ $("loginForm").style.display = isAdmin ? "none" : "block";
+
+ if (isAdmin) {
+  $("adminWelcome").textContent = "Admin: " + user.email;
+  loadAdminRegistrations();
+ } else {
+  if (registrationListener) registrationListener();
+  registrationListener = null;
+ }
+});
+
+/* ADMIN REGISTRATION LIST */
+function loadAdminRegistrations() {
+ if (registrationListener) registrationListener();
+
+ registrationListener = onValue(ref(db, "registrations"), snapshot => {
+  const box = $("adminEntries");
+  box.replaceChildren();
+  $("totalPlayers").textContent = snapshot.size;
+
+  if (!snapshot.exists()) {
+   box.textContent = "No registrations yet.";
+   return;
+  }
+
+  snapshot.forEach(child => {
+   const p = child.val();
+   const row = document.createElement("div");
+   row.className = "entry";
+
+   const details = document.createElement("p");
+   details.textContent =
+    "Player: " + (p.player || "") +
+    " | BGMI ID: " + (p.bgmi || "") +
+    " | Team: " + (p.team || "") +
+    " | Mode: " + (p.mode || "");
+   row.appendChild(details);
+
+   const del = document.createElement("button");
+   del.className = "btn danger";
+   del.textContent = "DELETE REGISTRATION";
+   del.addEventListener("click", async () => {
+    if (!confirm("Delete this registration?")) return;
+    try {
+     await remove(ref(db, "registrations/" + child.key));
+    } catch (error) {
+     alert("Delete failed: " + error.message);
     }
+   });
+   row.appendChild(del);
+   box.appendChild(row);
+  });
+ }, error => {
+  $("adminEntries").textContent = "Could not load: " + error.message;
+ });
+}
 
-    const newEntry = push(ref(db, "registrations"));
-    await set(newEntry, data);
+/* SAVE TOURNAMENT SCHEDULE */
+$("scheduleForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ $("scheduleMessage").textContent = "Saving...";
 
-    message.textContent = "Registration successful! Your entry is saved online.";
-    message.style.color = "#ff7900";
-    form.reset();
-  } catch (error) {
-    message.textContent = "Registration failed: " + error.message;
-    message.style.color = "#ff5555";
-  } finally {
-    button.disabled = false;
-  }
+ const mode = $("scheduleMode").value;
+ const data = {
+  date: $("scheduleDate").value,
+  time: $("scheduleTime").value,
+  status: $("scheduleStatus").value
+ };
+
+ try {
+  await set(ref(db, "tournaments/" + mode), data);
+  $("scheduleMessage").textContent = mode + " schedule saved!";
+  $("scheduleMessage").style.color = "#ff7900";
+ } catch (error) {
+  showError($("scheduleMessage"), error);
+ }
 });
 
-loginForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
+/* SAVE WINNER */
+$("winnerForm").addEventListener("submit", async e => {
+ e.preventDefault();
+ $("winnerMessage").textContent = "Saving...";
 
-  const button = document.getElementById("loginButton");
-  button.disabled = true;
-  adminStatus.textContent = "Checking login...";
+ const data = {
+  player: $("winnerName").value.trim(),
+  mode: $("winnerMode").value,
+  points: Number($("winnerPoints").value)
+ };
 
-  try {
-    const email = document.getElementById("adminEmail").value.trim();
-    const password = document.getElementById("adminPassword").value;
-
-    const result = await signInWithEmailAndPassword(auth, email, password);
-
-    if (result.user.uid !== ADMIN_UID) {
-      await signOut(auth);
-      throw new Error("This account is not the authorized Admin.");
-    }
-
-    adminStatus.textContent = "Admin login successful.";
-  } catch (error) {
-    adminStatus.textContent = "Login failed: " + error.message;
-  } finally {
-    button.disabled = false;
-    document.getElementById("adminPassword").value = "";
+ try {
+  if (!data.player || !Number.isInteger(data.points) ||
+      data.points < 0 || data.points > 10000) {
+   throw new Error("Enter a valid player name and points.");
   }
+
+  await set(push(ref(db, "leaderboard")), data);
+  $("winnerMessage").textContent = "Winner saved successfully!";
+  $("winnerMessage").style.color = "#ff7900";
+  e.target.reset();
+ } catch (error) {
+  showError($("winnerMessage"), error);
+ }
 });
 
-onAuthStateChanged(auth, (user) => {
-  if (user && user.uid === ADMIN_UID) {
-    adminPanel.style.display = "block";
-    loginForm.style.display = "none";
-
-    onValue(ref(db, "registrations"), (snapshot) => {
-      entries.innerHTML = "";
-
-      if (!snapshot.exists()) {
-        entries.textContent = "No registrations yet.";
-        return;
-      }
-
-      let number = 0;
-      snapshot.forEach((child) => {
-        number++;
-        const p = child.val();
-        const item = document.createElement("div");
-        item.className = "entry";
-        item.textContent =
-          number + ". " + p.player +
-          " | BGMI ID: " + p.bgmi +
-          " | Team: " + p.team +
-          " | Mode: " + p.mode;
-        entries.appendChild(item);
-      });
-    }, (error) => {
-      entries.textContent = "Could not load registrations: " + error.message;
-    });
-  } else {
-    adminPanel.style.display = "none";
-    loginForm.style.display = "block";
-  }
-});
-
-document.getElementById("logoutButton").addEventListener("click", async () => {
+/* ADMIN LOGOUT */
+$("logoutButton").addEventListener("click", async () => {
+ try {
   await signOut(auth);
-  adminStatus.textContent = "You are logged out.";
+  $("adminStatus").textContent = "Logged out successfully.";
+ } catch (error) {
+  showError($("adminStatus"), error);
+ }
 });
 </script>
 </body>
