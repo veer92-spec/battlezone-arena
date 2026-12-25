@@ -1,107 +1,221 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BATTLEZONE ARENA | BGMI Esports</title>
 <style>
-:root{--bg:#080808;--panel:#171717;--panel2:#202020;--orange:#ff7900;--orange2:#ff9a24;--text:#f5f2ee;--muted:#aaa39b;--line:#343434}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
-a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#111e;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:1.5px;color:var(--orange);font-size:1.25rem}.links{display:flex;gap:22px;align-items:center}.links a{color:#eee;font-weight:650}.links a:hover{color:var(--orange)}.menu{display:none;background:transparent;color:white;border:1px solid var(--line);padding:8px 12px;border-radius:8px}
-.hero{min-height:540px;display:grid;place-items:center;text-align:center;padding:80px 18px;background:radial-gradient(ellipse at 50% 40%,#6b2c00 0%,#281100 42%,#090909 78%)}
-.kicker{color:var(--orange2);font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(2.8rem,8vw,5.8rem);line-height:1.02;margin:12px 0 18px;font-weight:950;letter-spacing:1px}.hero h1 span{color:var(--orange)}.hero p{color:#d0c7be;font-size:1.12rem;margin:8px 0}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:10px;padding:13px 20px;background:var(--orange);color:#17100a;font-weight:850;cursor:pointer;font-size:1rem}.btn:hover{background:var(--orange2)}.btn.secondary{background:#242424;color:white;border:1px solid #444}.btn.small{padding:9px 13px;font-size:.9rem}
-section{padding:64px 0}.section-title{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--orange);margin:0 0 8px}.sub{color:var(--muted);margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(145deg,#1c1c1c,#121212);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 12px 28px #0004}.card h3{margin:0 0 12px;font-size:1.25rem}.tag{display:inline-block;color:#ffb36b;background:#43230c;border:1px solid #754014;border-radius:99px;padding:3px 10px;font-size:.78rem;font-weight:800;margin-bottom:12px}.muted{color:var(--muted)}.card p{margin:7px 0}.card .btn{margin-top:14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-form{display:grid;gap:13px}label{font-size:.92rem;font-weight:700;color:#ddd}input,select,textarea{width:100%;background:#0d0d0d;border:1px solid #444;border-radius:9px;color:white;padding:13px;font:inherit}input:focus,select:focus,textarea:focus{outline:2px solid #a94e00;border-color:var(--orange)}.hint{font-size:.84rem;color:var(--muted)}
-table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line)}th{color:var(--orange)}.table-scroll{overflow-x:auto}
-.notice{background:#241707;border:1px solid #68400e;color:#f5d6b3;padding:14px;border-radius:10px;margin-top:14px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f4f0ea;color:#111;padding:12px 18px;border-radius:10px;box-shadow:0 8px 30px #0008;display:none;z-index:20;max-width:90%;font-weight:700}
-.admin-list{display:none;margin-top:16px}.admin-list.show{display:block}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.links{display:none;position:absolute;top:69px;left:0;right:0;background:#111;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.hero{min-height:490px}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#090909;color:white}
+header{background:#151515;padding:20px 5%;display:flex;
+justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:900;color:#ff7900}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+nav a:hover{color:#ff7900}
+.hero{text-align:center;padding:90px 15px;
+background:radial-gradient(circle,#482000,#100b07 65%,#090909)}
+.hero h1{font-size:42px;color:#ff7900;margin-bottom:15px}
+.hero p{color:#ddd;margin:12px}
+.btn{display:inline-block;background:#ff7900;color:white;
+padding:14px 24px;border:0;border-radius:7px;
+text-decoration:none;font-weight:bold;cursor:pointer;margin-top:15px}
+section{padding:55px 6%}
+.heading{text-align:center;color:#ff7900;font-size:30px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#191919;padding:25px;border:1px solid #393939;
+border-radius:13px}
+.card h3{color:#ff7900;margin-bottom:15px}
+.card p{color:#ccc;margin:10px 0;line-height:1.5}
+form{max-width:550px;margin:auto;background:#191919;
+padding:25px;border-radius:12px;border:1px solid #444}
+input,select{width:100%;padding:14px;margin:10px 0;
+background:#090909;color:white;border:1px solid #555;border-radius:6px}
+label{display:block;margin-top:12px;color:#ddd}
+button{font-size:15px}
+table{width:100%;border-collapse:collapse;background:#191919}
+th,td{padding:14px;text-align:left;border-bottom:1px solid #444}
+th{color:#ff7900}
+.note{color:#aaa;text-align:center;font-size:13px;margin-top:15px}
+#adminPanel{display:none}
+footer{text-align:center;padding:30px;background:#151515;color:#aaa}
+@media(max-width:500px){
+.hero h1{font-size:32px}
+nav{gap:12px}
+section{padding:40px 5%}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#home">⚔ BATTLEZONE ARENA</a>
-  <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
-  <nav class="links" id="navLinks"><a href="#home">Home</a><a href="#events">Events</a><a href="#register">Register</a><a href="#ranking">Ranking</a><a href="#admin">Admin demo</a></nav>
-</div></header>
 
-<main>
-<section class="hero" id="home"><div>
-  <div class="kicker">BGMI Community Esports</div>
-  <h1>WELCOME TO<br><span>BATTLEZONE</span></h1>
-  <p>Your Esports. Your Arena.</p><p>Play • Compete • Improve</p>
-  <div class="actions"><a class="btn" href="#events">Explore Events</a><a class="btn secondary" href="#register">Register your squad</a></div>
-</div></section>
+<header>
+<div class="logo">⚔ BATTLEZONE ARENA</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#events">Events</a>
+<a href="#register">Register</a>
+<a href="#ranking">Ranking</a>
+</nav>
+</header>
 
-<section id="events"><div class="wrap">
-  <h2 class="section-title">🏆 Upcoming Events</h2><p class="sub">Community scrims and friendly competitions. Check the event details before registering.</p>
-  <div class="grid">
-    <article class="card"><span class="tag">REGISTRATION OPEN</span><h3>BattleZone Community Scrims</h3><p><b>Game:</b> BGMI</p><p><b>Mode:</b> Squad (4 players)</p><p><b>Entry:</b> Free</p><p><b>Date:</b> To be announced</p><p class="muted">Room details will be shared with registered team captains.</p><a class="btn small" href="#register">Register squad</a></article>
-    <article class="card"><span class="tag">COMING SOON</span><h3>Weekend Squad Showdown</h3><p><b>Game:</b> BGMI</p><p><b>Mode:</b> Squad</p><p><b>Entry:</b> Free</p><p><b>Date:</b> To be announced</p><p class="muted">Schedule and rules will be published here.</p><button class="btn small secondary" type="button" onclick="showToast('Event schedule will be announced soon.')">Event updates</button></article>
-    <article class="card"><span class="tag">COMING SOON</span><h3>Solo Skills Challenge</h3><p><b>Game:</b> BGMI</p><p><b>Mode:</b> Solo</p><p><b>Entry:</b> Free</p><p><b>Date:</b> To be announced</p><p class="muted">A friendly individual leaderboard event.</p><button class="btn small secondary" type="button" onclick="showToast('Event schedule will be announced soon.')">Event updates</button></article>
-  </div>
-</div></section>
+<div class="hero" id="home">
+<h1>WELCOME TO<br>BATTLEZONE ARENA</h1>
+<p>Your Esports. Your Arena.</p>
+<p>PLAY • COMPETE • DOMINATE</p>
+<a class="btn" href="#events">EXPLORE TOURNAMENTS</a>
+</div>
 
-<section id="register"><div class="wrap">
-  <h2 class="section-title">📝 Squad Registration</h2><p class="sub">Submit your team details for the free community scrim.</p>
-  <div class="two">
-    <div class="card"><form id="regForm">
-      <div><label for="team">Team name *</label><input id="team" required maxlength="35" placeholder="Your squad name"></div>
-      <div><label for="captain">Captain name *</label><input id="captain" required maxlength="40" placeholder="Captain's name"></div>
-      <div><label for="contact">Contact email *</label><input id="contact" type="email" required maxlength="80" placeholder="captain@example.com"></div>
-      <div><label for="player1">Player 1 BGMI name *</label><input id="player1" required maxlength="30"></div>
-      <div><label for="player2">Player 2 BGMI name</label><input id="player2" maxlength="30"></div>
-      <div><label for="player3">Player 3 BGMI name</label><input id="player3" maxlength="30"></div>
-      <div><label for="player4">Player 4 BGMI name</label><input id="player4" maxlength="30"></div>
-      <label style="display:flex;gap:9px;align-items:flex-start;font-weight:500"><input style="width:auto;margin-top:5px" type="checkbox" id="agree" required> I confirm these details are accurate and agree to follow the event rules.</label>
-      <button class="btn" type="submit">Submit registration</button>
-      <p class="hint">Prototype note: this demo saves entries only in this browser on this device. It does not send data to an organizer.</p>
-    </form></div>
-    <aside class="card"><h3>Before you register</h3><p>• Squad mode is intended for a team of up to four players.</p><p>• Keep your in-game names accurate.</p><p>• Do not share passwords, OTPs, or account login details.</p><p>• Tournament dates, room IDs and final rules must be announced by the organizer.</p><div class="notice">This is a free community-event demo. No entry fees, betting, cash prizes, or paid contests are enabled.</div></aside>
-  </div>
-</div></section>
+<section id="events">
+<h2 class="heading">🏆 UPCOMING TOURNAMENTS</h2>
+<div class="cards">
+<div class="card">
+<h3>BGMI SOLO</h3>
+<p>Mode: Solo</p>
+<p>Entry: FREE</p>
+<p>Type: Online</p>
+<p>Status: Registration Open</p>
+<a class="btn" href="#register">Register</a>
+</div>
+<div class="card">
+<h3>BGMI DUO</h3>
+<p>Mode: Duo</p>
+<p>Entry: FREE</p>
+<p>Type: Online</p>
+<p>Status: Registration Open</p>
+<a class="btn" href="#register">Register</a>
+</div>
+<div class="card">
+<h3>BGMI SQUAD</h3>
+<p>Mode: Squad</p>
+<p>Entry: FREE</p>
+<p>Type: Online</p>
+<p>Status: Registration Open</p>
+<a class="btn" href="#register">Register</a>
+</div>
+</div>
+</section>
 
-<section id="ranking"><div class="wrap">
-  <h2 class="section-title">🥇 Leaderboard</h2><p class="sub">Sample layout — official scores will appear after matches are verified.</p>
-  <div class="card table-scroll"><table><thead><tr><th>Rank</th><th>Team</th><th>Matches</th><th>Points</th></tr></thead><tbody>
-  <tr><td>—</td><td>Results pending</td><td>—</td><td>—</td></tr>
-  </tbody></table></div>
-</div></section>
+<section id="register">
+<h2 class="heading">🎮 PLAYER REGISTRATION</h2>
+<form id="registrationForm">
+<label>Player Name</label>
+<input id="player" type="text" placeholder="Enter player name" required maxlength="30">
 
-<section id="admin"><div class="wrap">
-  <h2 class="section-title">⚙ Admin Preview</h2><p class="sub">Local preview of registrations saved on this device only.</p>
-  <div class="card"><p class="muted">This is not a secure admin login or a shared database. Do not use it for real player data or publish private registrations.</p><button class="btn secondary" id="showAdmin" type="button">Show local demo entries</button><div class="admin-list" id="adminList"><div class="table-scroll"><table><thead><tr><th>Team</th><th>Captain</th><th>Players</th></tr></thead><tbody id="adminRows"></tbody></table></div><button class="btn small secondary" id="clearData" type="button">Clear this device's demo entries</button></div></div>
-</div></section>
-</main>
-<footer><div class="wrap">© <span id="year"></span> BATTLEZONE ARENA · BGMI Community Esports<br><span class="hint">Independent community project; not affiliated with or endorsed by KRAFTON or BGMI.</span></div></footer>
-<div id="toast" role="status" aria-live="polite"></div>
+<label>BGMI Character ID</label>
+<input id="bgmi" type="text" placeholder="Enter BGMI ID" required maxlength="30">
+
+<label>Team Name</label>
+<input id="team" type="text" placeholder="Enter team name" maxlength="30">
+
+<label>Tournament Mode</label>
+<select id="mode" required>
+<option value="">Select Mode</option>
+<option>Solo</option>
+<option>Duo</option>
+<option>Squad</option>
+</select>
+
+<label>
+<input type="checkbox" id="rules" required style="width:auto">
+I agree to the free tournament rules.
+</label>
+
+<button class="btn" type="submit">SUBMIT REGISTRATION</button>
+<p class="note">Demo registration: information is saved only in this browser.</p>
+<p id="message"></p>
+</form>
+</section>
+
+<section id="ranking">
+<h2 class="heading">🥇 LEADERBOARD</h2>
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr><th>Rank</th><th>Player</th><th>Points</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Coming Soon</td><td>-</td></tr>
+<tr><td>2</td><td>Coming Soon</td><td>-</td></tr>
+<tr><td>3</td><td>Coming Soon</td><td>-</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2 class="heading">📜 TOURNAMENT RULES</h2>
+<div class="card">
+<p>1. Registration is free.</p>
+<p>2. Use your correct BGMI Player ID.</p>
+<p>3. Respect all players and organizers.</p>
+<p>4. Unfair play and cheating are not allowed.</p>
+<p>5. Tournament timings will be announced by organizers.</p>
+<p>6. Follow applicable game rules and age requirements.</p>
+</div>
+</section>
+
+<section>
+<h2 class="heading">ADMIN DEMO</h2>
+<div style="text-align:center">
+<button class="btn" onclick="showAdmin()">VIEW LOCAL DEMO ENTRIES</button>
+</div>
+<div id="adminPanel" class="card" style="margin-top:20px">
+<h3>Local Registrations</h3>
+<div id="entries"></div>
+</div>
+<p class="note">This demo is not a secure admin system. It only shows registrations saved in this browser.</p>
+</section>
+
+<footer>
+<h3 style="color:#ff7900">⚔ BATTLEZONE ARENA</h3>
+<p>YOUR ESPORTS. YOUR ARENA.</p>
+<p>© 2026 BATTLEZONE ARENA</p>
+</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-function showToast(message){const t=$('toast');t.textContent=message;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3500)}
-$('year').textContent=new Date().getFullYear();
-$('menuBtn').addEventListener('click',()=>$('navLinks').classList.toggle('open'));
-document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>$('navLinks').classList.remove('open')));
-const KEY='battlezoneArenaDemoRegistrations';
-function getEntries(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
-$('regForm').addEventListener('submit',e=>{
- e.preventDefault();
- const entry={team:$('team').value.trim(),captain:$('captain').value.trim(),email:$('contact').value.trim(),players:[$('player1').value,$('player2').value,$('player3').value,$('player4').value].map(x=>x.trim()).filter(Boolean),created:new Date().toISOString()};
- const entries=getEntries();entries.push(entry);
- try{localStorage.setItem(KEY,JSON.stringify(entries));$('regForm').reset();showToast('Demo registration saved on this device. It has not been sent to an organizer.')}
- catch(err){showToast('Could not save on this device. Please check browser storage.')}
+const form=document.getElementById("registrationForm");
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const data={
+player:document.getElementById("player").value.trim(),
+bgmi:document.getElementById("bgmi").value.trim(),
+team:document.getElementById("team").value.trim(),
+mode:document.getElementById("mode").value
+};
+
+let list=JSON.parse(localStorage.getItem("bza_entries")||"[]");
+list.push(data);
+localStorage.setItem("bza_entries",JSON.stringify(list));
+
+document.getElementById("message").textContent=
+"Registration saved in this browser!";
+document.getElementById("message").style.color="#ff7900";
+form.reset();
 });
-function renderAdmin(){const rows=$('adminRows');rows.innerHTML='';const entries=getEntries();if(!entries.length){rows.innerHTML='<tr><td colspan="3">No local demo registrations yet.</td></tr>';return}
- entries.forEach(x=>{const tr=document.createElement('tr');[x.team,x.captain,x.players.join(', ')].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});rows.appendChild(tr)})}
-$('showAdmin').addEventListener('click',()=>{$('adminList').classList.toggle('show');renderAdmin();$('showAdmin').textContent=$('adminList').classList.contains('show')?'Hide local demo entries':'Show local demo entries'});
-$('clearData').addEventListener('click',()=>{if(confirm('Clear all demo registrations saved in this browser?')){localStorage.removeItem(KEY);renderAdmin();showToast('Local demo entries cleared.')}});
+
+function showAdmin(){
+const panel=document.getElementById("adminPanel");
+panel.style.display="block";
+const list=JSON.parse(localStorage.getItem("bza_entries")||"[]");
+const output=document.getElementById("entries");
+
+if(list.length===0){
+output.textContent="No local registrations yet.";
+return;
+}
+
+output.innerHTML="";
+list.forEach((p,i)=>{
+const item=document.createElement("p");
+item.style.padding="10px";
+item.textContent=(i+1)+". "+p.player+
+" | ID: "+p.bgmi+" | Team: "+p.team+
+" | Mode: "+p.mode;
+output.appendChild(item);
+});
+}
 </script>
 </body>
 </html>
