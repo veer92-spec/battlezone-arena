@@ -4,7 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BATTLEZONE ARENA | BGMI Esports</title>
+<title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ff6a00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+BATTLEZONE ARENA | BGMI Esports</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -587,6 +591,14 @@ $("logoutButton").addEventListener("click", async () => {
  }
 });
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("BATTLEZONE App Ready"))
+      .catch(error => console.log("SW Error:", error));
+  });
+}
+</script>
 </body>
 </html>
